@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Text Summarizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow background-glow-one"></div>
+    <div class="background-glow background-glow-two"></div>
+
+    <main class="app-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">VCS Mini Test</p>
+          <h1>AI Summary Studio</h1>
+          <p class="hero-text">
+            Paste or upload text, tune the summary, and get structured insights powered by the OpenAI API.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">Structured JSON</span>
+            <span class="badge">Action Items</span>
+            <span class="badge">Risks</span>
+          </div>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          Toggle theme
+        </button>
+      </section>
+
+      <section class="panel-grid">
+        <form id="summaryForm" class="panel input-panel">
+          <div class="panel-head">
+            <div>
+              <p class="field-label">Input text</p>
+              <p class="panel-subtitle">Paste text or upload a .txt file to analyze.</p>
+            </div>
+            <button id="clearButton" class="ghost-button" type="button">Clear</button>
+          </div>
+          <label class="sr-only" for="inputText">Input text</label>
+          <textarea
+            id="inputText"
+            name="inputText"
+            rows="12"
+            placeholder="Paste the content you want to summarize..."
+            required
+          ></textarea>
+
+          <div class="upload-row">
+            <label class="upload-pill" for="fileInput">
+              <span>Upload .txt</span>
+              <input id="fileInput" type="file" accept=".txt" />
+            </label>
+            <span id="fileName" class="file-name">No file selected</span>
+          </div>
+
+          <div class="panel-meta">
+            <span id="charCounter">0 characters</span>
+            <label class="select-group" for="summaryLength">
+              <span>Length</span>
+              <select id="summaryLength" name="summaryLength">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="long">Long</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="panel-meta panel-meta-secondary">
+            <label class="select-group" for="summaryFocus">
+              <span>Focus</span>
+              <select id="summaryFocus" name="summaryFocus">
+                <option value="general" selected>General</option>
+                <option value="business">Business</option>
+                <option value="technical">Technical</option>
+              </select>
+            </label>
+            <label class="select-group" for="maxPoints">
+              <span>Max points</span>
+              <select id="maxPoints" name="maxPoints">
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5" selected>5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="submitButton" class="primary-button" type="submit">Generate summary</button>
+        </form>
+
+        <section class="panel output-panel">
+          <div class="output-header">
+            <div>
+              <p class="field-label">Structured output</p>
+              <p class="output-subtitle">Rendered as insights and raw JSON.</p>
+            </div>
+            <button id="downloadButton" class="secondary-button" type="button" disabled>
+              Download JSON
+            </button>
+          </div>
+
+          <div id="statusMessage" class="status-message">Waiting for input.</div>
+
+          <div id="resultCard" class="result-card hidden">
+            <h2>Summary</h2>
+            <p id="summaryText" class="summary-text"></p>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-label">Word Count</span>
+                <strong id="wordCount"></strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Key Points</span>
+                <strong id="keyPointCount"></strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Sentiment</span>
+                <strong id="sentimentValue"></strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Tone</span>
+                <strong id="toneValue"></strong>
+              </div>
+            </div>
+
+            <div>
+              <h3>Key Points</h3>
+              <ul id="keyPointsList" class="key-points"></ul>
+            </div>
+
+            <div class="split-panel">
+              <div>
+                <h3>Action Items</h3>
+                <ul id="actionItemsList" class="key-points"></ul>
+              </div>
+              <div>
+                <h3>Risks</h3>
+                <ul id="risksList" class="key-points"></ul>
+              </div>
+            </div>
+          </div>
+
+          <pre id="jsonOutput" class="json-output">{
+  "summary": "",
+  "word_count": 0,
+  "key_points": []
+}</pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

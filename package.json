@@ -1,0 +1,16 @@
+{
+  "name": "vcs-mini-test-summarizer",
+  "version": "1.0.0",
+  "description": "Simple AI summarizer tool built with the OpenAI API.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "openai": "^4.73.1"
+  }
+}
